@@ -30,4 +30,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:run
+      # the renderer build (Monaco is bundled) peaks right at Node's default
+      # ~2 GB old-space limit on this runner and intermittently aborts with
+      # "JavaScript heap out of memory"
       - run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
